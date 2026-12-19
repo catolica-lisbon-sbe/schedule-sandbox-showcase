@@ -22,9 +22,11 @@
   }
 
   function chosen() {
+    const q = /[?&]theme=(light|dark)\b/.exec(location.search);
+    if (q) return q[1];
     const s = saved();
     if (s === 'light' || s === 'dark') return s;
-    return system && system.matches ? 'dark' : 'light';
+    return 'light';
   }
 
   // The button shows the theme it switches to (design system ThemeToggle): a moon in light, a sun in dark.

@@ -1,11 +1,5 @@
 /* Schedule Sandbox · demo version only. */
 .th-demo { background: var(--on-header); border-color: var(--on-header); color: var(--header, #0061FF); }
-.demo-restore {
-  margin-left: 4px; padding: 0; border: 0; background: none; font: inherit; color: var(--blue-ink);
-  text-decoration: underline; text-underline-offset: 2px; cursor: pointer;
-}
-.demo-restore:focus-visible { outline: 2px solid var(--blue-ink); outline-offset: 2px; }
-@media print { .demo-restore { display: none; } }
 /* Automation Studio footer: the mail icon as in the other Studio tools (a 24px target, the address in its title). */
 .sc-mail { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; margin: -4px 0; color: inherit; border-radius: 4px; }
 .sc-mail:hover { color: var(--text); }
