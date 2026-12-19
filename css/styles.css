@@ -751,8 +751,8 @@ a { color: var(--blue-ink); }
 .stat { border-radius: var(--radius-card); }
 .issues li, .issues-ok { border-radius: var(--radius); }
 
-/* Admin: loading the timetable fetched from Bullet's API (scripts/fetch_bullet.py) */
-.bullet-draft { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border); }
+/* Admin: loading the timetable fetched from the timetabling system's API */
+.timetable-draft { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border); }
 
 /* Admin: what students see now, at the top of each publish panel */
 .live-now { margin: 0 0 16px; padding: 10px 14px; border-left: 4px solid var(--blue); background: var(--grey); border-radius: var(--radius-card); font-size: 14px; color: var(--text); }
@@ -1457,7 +1457,7 @@ a { color: var(--blue-ink); }
   [data-site] .prompt-mark { width: 10px; height: 10px; }
 }
 
-/* Admin: "Getting the Semester 2 timetables" instructions under the Bullet load button (owner, 9 Dec 2026). */
+/* Admin: "Getting the Semester 2 timetables" instructions under the timetable load button (owner, 9 Dec 2026). */
 .semester-help { margin-top: 14px; border: 1px solid var(--border); border-radius: var(--radius-card); padding: 0 14px; font-size: 14px; }
 .admin .semester-help summary { margin: 10px 0; }
 .semester-help ol, .semester-help ul { margin: 0 0 10px; padding-left: 20px; }

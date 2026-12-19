@@ -1,7 +1,7 @@
 /*
  * Schedule Sandbox – data rules.
  *
- * Everything that turns a "Bullet extraction" export into courses, sections
+ * Everything that turns a timetable export into courses, sections
  * and options lives here, so the admin screen and the student screen always
  * apply exactly the same rules. See CLAUDE.md for the rules in plain words.
  */
@@ -146,7 +146,7 @@
   // Undergraduate: Y1_LIC_GEST_SECTION_2 -> LIC_GEST, Y2_IUP_BA_SECTION_REOFFER_1 -> IUP_BA, Y1_PPE -> PPE
   // Masters in Finance tracks (Semester 2 2026/27: MP_Fin_1_PE, MP_Fin_2_Intl_A, MP_Fin_3_FinMkts…) all count
   // as Masters in Finance (owner, 9 Dec 2026).
-  // Exchange students (Bullet group "Exchange Ug", Dec 2026; a Master one later) → EXCHANGE = "Exchange".
+  // Exchange students (student group "Exchange Ug", Dec 2026; a Master one later) → EXCHANGE = "Exchange".
   function programmeOf(group) {
     if (/^MP_Fin_/i.test(group)) return 'MP_Fin';
     if (/^exchange\b/i.test(group)) return 'EXCHANGE';
@@ -340,7 +340,7 @@
         add('warning', `${where}: module code ${code} also appears as "${course.name}". Using "${course.name}".`, code);
       }
 
-      // Bullet reuses section names across trimesters (TP1 in T1 and TP1 in T2 are
+      // The timetabling system reuses section names across trimesters (TP1 in T1 and TP1 in T2 are
       // different editions of the course), so a section is name + trimester.
       const term = termOf(text(r.Unit));
       const sectionKey = sectionName + '|' + term;
