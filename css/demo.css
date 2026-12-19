@@ -6,3 +6,9 @@
 }
 .demo-restore:focus-visible { outline: 2px solid var(--blue-ink); outline-offset: 2px; }
 @media print { .demo-restore { display: none; } }
+/* Automation Studio footer: the mail icon as in the other Studio tools (a 24px target, the address in its title). */
+.sc-mail { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; margin: -4px 0; color: inherit; border-radius: 4px; }
+.sc-mail:hover { color: var(--text); }
+.sc-mail:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+/* No Fenix sentence in the demo header, so the description line shows at every width. */
+.th-desc .sub-intro { display: inline !important; }
