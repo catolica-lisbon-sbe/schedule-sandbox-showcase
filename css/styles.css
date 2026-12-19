@@ -1,0 +1,1483 @@
+/*
+ * Schedule Sandbox – Católica-Lisbon SBE brand (Brand Guidelines 2026, v2.3).
+ * - Institutional Blue #0061FF is the main colour (bars, buttons, links).
+ * - Master purple #B78BFC (with #946FF1 on white, digital) is the accent.
+ * - Complementary: black #131313, grey #F3F3F3, white.
+ * - Typeface: Barlow (vendored, SIL OFL).
+ * - The logo's Bright Blue #003CA5 is for the logo only and is not used here.
+ * Layout keeps the study-plan structure: header bars and flat blocks.
+ */
+
+@font-face { font-family: "Barlow"; font-weight: 300; font-display: swap; src: url("../vendor/fonts/barlow-300.woff2") format("woff2"); }
+@font-face { font-family: "Barlow"; font-weight: 400; font-display: swap; src: url("../vendor/fonts/barlow-400.woff2") format("woff2"); }
+@font-face { font-family: "Barlow"; font-weight: 500; font-display: swap; src: url("../vendor/fonts/barlow-500.woff2") format("woff2"); }
+@font-face { font-family: "Barlow"; font-weight: 600; font-display: swap; src: url("../vendor/fonts/barlow-600.woff2") format("woff2"); }
+@font-face { font-family: "Barlow"; font-weight: 700; font-display: swap; src: url("../vendor/fonts/barlow-700.woff2") format("woff2"); }
+@font-face { font-family: "Barlow"; font-weight: 800; font-display: swap; src: url("../vendor/fonts/barlow-800.woff2") format("woff2"); }
+/* Handwriting for the "draft" look (Caveat, SIL OFL, variable weight). */
+@font-face { font-family: "Caveat"; font-weight: 400 700; font-display: swap; src: url("../vendor/fonts/caveat.woff2") format("woff2"); }
+/* Handwriting of the draft stamp (Nanum Pen Script, latin subset, SIL OFL), owner's choice. */
+@font-face { font-family: "Nanum Pen Script"; font-weight: 400; font-display: swap; src: url("../vendor/fonts/nanum-pen-script.woff2") format("woff2"); }
+
+:root {
+  --blue: #0061FF;          /* Azul Institucional */
+  --blue-dark: #0057E6;     /* hover only (design system: 10% darker, instant) */
+  --blue-tint: #E6EFFF;     /* design system "accent" */
+  --purple: #B78BFC;        /* Roxo Masters of Science (brand book name) */
+  --purple-ink: #946FF1;    /* Master purple on white, digital */
+  --purple-tint: #F2EBFF;
+  --ink: #131313;
+  --grey: #F3F3F3;
+  --surface: #FFFFFF;
+  --text: #131313;
+  --muted: #595959;         /* design system "muted-foreground" */
+  --border: #DADADA;
+  /* Overlaps: brand raspberry ("Liderança" #CC4A59) for borders and fills, a darker
+     shade of it for text so small text stays readable (WCAG AA). */
+  --red: #CC4A59;
+  --red-soft: #FAE6E9;
+  --red-ink: #A93445;
+  --green: #0A8269;         /* design system "status-success" */
+  --green-soft: #E3F3EF;
+  /* Tokens that change in the dark theme (see the end of this file). */
+  --page: #FFFFFF;          /* page background (design system: white pages, grey cards) */
+  --blue-ink: #0061FF;      /* blue text and links */
+  --text-2: #3A3D42;        /* secondary text */
+  --purple-text: #3B2B66;   /* text on purple tint */
+  --green-ink: #175A44;     /* text on green tint */
+  --soft-white: rgba(255, 255, 255, .8);   /* small labels on course tints */
+  --remove: #131313;        /* removing a course */
+  --on-remove: #FFFFFF;
+  --on-blue: #FFFFFF;       /* text on blue fills (dark text in the dark theme) */
+  --header: #0061FF;        /* header band */
+  --on-header: #FFFFFF;
+  --ring: #0061FF;          /* focus outline, 2px at 2px offset */
+  --shadow-card: 0 1px 2px rgba(19, 19, 19, .06);
+  --shadow-card-hover: 0 4px 12px rgba(19, 19, 19, .10);
+  --shadow-popover: 0 8px 24px rgba(19, 19, 19, .12);
+  /* Motion (design system: fast 150ms, base 250ms, slow 500ms) */
+  --ease-studio: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --font-mono: "Geist Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+  --grid-dash: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='64' viewBox='0 0 8 64' preserveAspectRatio='none'%3E%3Cpath d='M0 0.5 H4' stroke='%23D2D2D2' stroke-width='1' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+  --radius: 2px;
+  --block-h: 56px;           /* height of one 1h30 block in the timetable */
+  font-family: "Barlow", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  color: var(--text);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); font-size: 15px; line-height: 1.45; }
+button, input, select { font: inherit; color: inherit; }
+a { color: var(--blue-ink); }
+[hidden] { display: none !important; }
+
+/* ---------- Header: white logo on Institutional Blue ---------- */
+
+.app-header {
+  background: var(--header);
+  color: var(--on-header);
+  /* Master purple line, as in the brand's "linha" graphic element */
+  border-bottom: 4px solid var(--purple);
+}
+.app-header .inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+/* Logo with the seal (brand pack "Horiz_white_selo"). The brand book's minimum digital
+   width for the wordmark is 150px; with the seal beside it that needs about 190px. */
+.logo { display: block; width: 240px; min-width: 190px; height: auto; }
+.title { text-align: right; }
+.title .kicker { display: block; font-size: 13px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; opacity: .9; }
+.title h1 { margin: 0; font-size: 30px; font-weight: 700; line-height: 1.05; letter-spacing: -.005em; }
+.title p { margin: 4px 0 0; font-size: 14px; font-weight: 300; }
+.title a { color: var(--on-header); }
+
+/* ---------- Beta label and disclaimer ---------- */
+
+/* "Beta" as a tab sitting on the purple line under the header */
+.app-header .inner { position: relative; }
+.header-tabs { position: absolute; right: 20px; bottom: 0; display: flex; gap: 6px; align-items: flex-end; }
+.beta-tab {
+  padding: 3px 14px 2px;
+  background: var(--purple);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  border-radius: 6px 6px 0 0;
+  line-height: 1.3;
+}
+.app-header .title { padding-bottom: 14px; }
+.beta-note {
+  margin: 0 0 10px;
+  padding: 8px 20px;
+  background: var(--purple-tint);
+  border-top: 1px solid var(--purple);
+  border-bottom: 1px solid var(--purple);
+  text-align: center;
+  font-size: 14px;
+  text-wrap: balance;   /* lines of about equal length (owner: "make the lines even") */
+}
+@media (max-width: 860px) { .beta-note { font-size: 13px; padding: 8px 12px; } .header-tabs { right: 16px; } }
+@media print { .beta-note { font-size: 10px; margin: 0 0 6px; } }
+
+/* ---------- Notices ---------- */
+
+.notice {
+  max-width: 1440px;
+  margin: 12px auto 0;
+  padding: 10px 14px;
+  border-left: 4px solid var(--purple-ink);
+  background: var(--purple-tint);
+  font-size: 14px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+/* ---------- Buttons and fields ---------- */
+
+.btn {
+  border: 1px solid var(--blue);
+  background: var(--surface);
+  color: var(--blue-ink);
+  border-radius: var(--radius);
+  padding: 7px 14px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.btn:hover { background: var(--blue-tint); }
+.btn.primary { background: var(--blue); color: var(--on-blue); }
+.btn.primary:hover { background: var(--blue-dark); }
+.btn.accent { background: var(--purple); border-color: var(--purple); color: var(--ink); }
+.btn.accent:hover { background: #A877F9; }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn.small { padding: 4px 10px; font-size: 13px; }
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+.field input, .field select, select.plain {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 7px 9px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+  min-width: 0;
+}
+.field input:focus, .field select:focus, select.plain:focus,
+.btn:focus-visible, .add-btn:focus-visible, .ev-remove:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* ---------- Student layout ---------- */
+
+.student {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 18px 20px;
+  display: grid;
+  grid-template-columns: minmax(300px, 380px) 1fr;
+  gap: 18px;
+  align-items: start;
+}
+
+.panel { background: var(--surface); border: 1px solid var(--border); }
+
+/* Blue bar heading, as in the study-plan tables */
+.bar {
+  background: var(--blue);
+  color: var(--on-blue);
+  padding: 8px 12px;
+  font-weight: 600;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  text-align: center;
+}
+.bar small { font-weight: 400; opacity: .85; text-transform: none; letter-spacing: 0; }
+
+.sidebar {
+  position: sticky;
+  top: 12px;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 24px);
+}
+.sidebar.drop-remove { outline: 3px dashed var(--remove); outline-offset: -3px; }   /* removing a course: black, red is only for overlaps */
+.sidebar.drop-remove .bar { background: var(--remove); color: var(--on-remove); }
+.filters { padding: 12px; display: grid; gap: 10px; border-bottom: 1px solid var(--border); }
+.filters { grid-template-columns: minmax(0, 1fr); }
+/* Fields never grow wider than the sidebar: long program names are cut with "…" when closed. */
+.filters .field, .filters input, .filters select { min-width: 0; width: 100%; max-width: 100%; }
+.filters select { text-overflow: ellipsis; }
+/* minmax(0, 1fr): a card never grows wider than the list (long section times are cut with "…") */
+.course-list { overflow-y: auto; padding: 10px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
+.list-divider {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: var(--blue-ink);
+  padding: 6px 2px 3px;
+  border-bottom: 2px solid var(--blue);
+}
+
+/* ---------- Course cards (flat blocks) ---------- */
+
+.course-card {
+  background: var(--grey);
+  border-left: 5px solid transparent;
+  padding: 9px 10px;
+  cursor: grab;
+}
+.course-card:active { cursor: grabbing; }
+.course-card.dragging { opacity: .5; }
+
+.cc-head { display: flex; gap: 10px; align-items: flex-start; justify-content: space-between; }
+.cc-head h3 { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.2; }
+.cc-meta { font-size: 12px; font-weight: 400; color: var(--muted); margin-top: 2px; }
+.add-btn {
+  flex-shrink: 0;
+  border: 1px solid var(--blue);
+  background: var(--surface);
+  color: var(--blue-ink);
+  border-radius: var(--radius);
+  padding: 3px 10px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  min-width: 92px;
+}
+.add-btn:hover { background: var(--blue); color: var(--on-blue); }
+/* An added course stays in the list: black button, "Remove ✕" on hover (removing = black) */
+.course-card.is-added { cursor: default; }
+.add-btn.is-added, .add-btn.is-added:hover { background: var(--remove); border-color: var(--remove); color: var(--on-remove); }
+.add-btn .when-hover { display: none; }
+.add-btn.is-added:hover .when-idle, .add-btn.is-added:focus-visible .when-idle { display: none; }
+.add-btn.is-added:hover .when-hover, .add-btn.is-added:focus-visible .when-hover { display: inline; }
+
+.cc-body { margin-top: 8px; }
+
+/* ---------- Timetable ---------- */
+
+.tt-panel { min-width: 0; }
+.tt-inner { padding: 12px; }
+.tt-toolbar {
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.tt-toolbar .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.banner {
+  padding: 9px 12px;
+  font-size: 14px;
+  margin-bottom: 12px;
+  background: var(--grey);
+  border-left: 4px solid var(--blue);
+}
+.banner.ok { background: var(--green-soft); border-left-color: var(--green); color: var(--green-ink); }
+.banner.bad { background: var(--red-soft); border-left-color: var(--red); color: var(--red-ink); }
+.banner ul { margin: 6px 0 0; padding-left: 18px; }
+
+.day-tabs { display: none; gap: 4px; margin-bottom: 8px; }
+.day-tabs button {
+  flex: 1;
+  border: 1px solid var(--blue);
+  background: var(--surface);
+  color: var(--blue-ink);
+  border-radius: var(--radius);
+  padding: 6px 0;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+}
+.day-tabs button.active { background: var(--blue); color: var(--on-blue); }
+.day-tabs button.has-clash { border-color: var(--red); color: var(--red-ink); }
+.day-tabs button.active.has-clash { background: var(--red); color: #fff; }
+
+.timetable {
+  display: grid;
+  grid-template-columns: 52px repeat(5, minmax(0, 1fr));
+  border: 1px solid var(--blue);
+  position: relative;
+  background: var(--surface);
+}
+.tt-terms.drop-hover { outline: 3px dashed var(--purple-ink); outline-offset: 2px; }
+/* One grid per trimester: side by side when there is room, else one above the other. */
+.tt-terms { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 14px; }
+.tt-term { min-width: 0; }
+.tt-term h3 { margin: 0 0 6px; font-size: 15px; font-weight: 700; color: var(--blue-ink); }
+.tt-term h3 small { font-size: 13px; font-weight: 400; color: var(--muted); }
+.ref-week { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 6px; font-size: 13px; font-weight: 600; }
+.ref-week select { font: inherit; font-weight: 400; padding: 4px 6px; border: 1px solid var(--border); border-radius: var(--radius); max-width: 100%; }
+.tt-corner, .tt-dayhead {
+  background: var(--blue);
+  color: var(--on-blue);
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  padding: 7px 4px;
+  text-align: center;
+  border-left: 1px solid rgba(255, 255, 255, .3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tt-corner { border-left: 0; }
+.tt-dayhead small { display: block; font-weight: 400; font-size: 12px; text-transform: none; letter-spacing: 0; opacity: .9; }
+.tt-times { position: relative; border-right: 1px solid var(--border); background: var(--grey); }
+.tt-time {
+  height: var(--block-h);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--muted);
+  text-align: right;
+  padding: 2px 6px 0 0;
+  border-top: 1px solid var(--border);
+  font-variant-numeric: tabular-nums;
+}
+.tt-time:first-child { border-top: 0; }
+.tt-day {
+  position: relative;
+  border-left: 1px solid var(--border);
+  background-image: linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+  background-size: 100% var(--block-h);
+}
+.tt-day:nth-child(2) { border-left: 0; }
+
+.event {
+  position: absolute;
+  padding: 3px 5px;
+  font-size: 11px;
+  line-height: 1.25;
+  overflow: hidden;
+  background: var(--ev-bg);
+  border-left: 4px solid var(--ev-fg);
+  color: var(--text);
+  cursor: grab;
+}
+.event:active { cursor: grabbing; }
+.event b {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  padding-right: 14px;
+  hyphens: auto;
+}
+.event.clash { background: var(--red-soft); box-shadow: inset 0 0 0 2px var(--red); border-left-color: var(--red); }
+.event.clash b { color: var(--red-ink); }
+.event.dragging { opacity: .4; }
+.ev-remove {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--soft-white);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 16px;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+}
+.ev-remove:hover { background: var(--remove); color: var(--on-remove); }
+
+.tt-empty {
+  position: absolute;
+  inset: 40px 0 0 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+  pointer-events: none;
+  padding: 20px;
+}
+
+.hint { font-size: 12px; color: var(--muted); margin: 8px 0 0; }
+
+/* ---------- Exam calendar ---------- */
+
+/* Orange (brand "Inovação" #ED9438), kept for neutral warnings. */
+:root { --amber: #ED9438; --amber-soft: #FDEFE0; }
+.banner.warn { background: var(--amber-soft); border-left-color: var(--amber); color: var(--text); }
+
+.ex-col { min-width: 0; }
+/* Each season is a list by date (owner's choice, both sites); same-day overlaps in red. */
+.ex-chip {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 5px;
+  background: var(--chip-bg);
+  border-left: 3px solid var(--chip-fg);
+  overflow: hidden;
+  hyphens: auto;
+}
+.ex-chip.clash { box-shadow: inset 0 0 0 1px var(--red); }
+/* The × on an exam removes its course, as on a class block. */
+.ex-chip { position: relative; padding-right: 26px; cursor: grab; }
+/* as far from the right edge as from the top and bottom, like the × in the corner of a class block */
+.ex-chip .ev-remove { top: 50%; right: 4px; transform: translateY(-50%); }
+.ex-chip.dragging { opacity: .4; }
+.ex-list { list-style: none; margin: 0; padding: 0; border: 1px solid var(--border); }
+.ex-list li { display: flex; gap: 10px; align-items: flex-start; padding: 7px 9px; border-top: 1px solid var(--border); }
+.ex-list li:first-child { border-top: 0; }
+.ex-list .when { min-width: 96px; font-weight: 600; }
+.ex-list .what { display: flex; flex-wrap: wrap; gap: 4px; }
+.ex-list li.clash { background: var(--red-soft); }
+.ex-list li.empty { color: var(--muted); }
+
+/* Mobile switch between course list and timetable */
+.mobile-switch { display: none; }
+
+.app-footer {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 20px 24px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 860px) {
+  .student { grid-template-columns: 1fr; padding: 12px 16px; gap: 12px; }
+  .sidebar { position: static; max-height: none; }
+  .course-list { overflow: visible; }
+  .title .sub-intro { display: none; }   /* phones: only "For planning only" stays */
+  .mobile-switch {
+    display: flex;
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: var(--page);
+    padding: 8px 16px;
+    gap: 4px;
+  }
+  .mobile-switch button {
+    flex: 1;
+    border: 1px solid var(--blue);
+    background: var(--surface);
+    color: var(--blue-ink);
+    border-radius: var(--radius);
+    padding: 8px 0;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .mobile-switch button.active { background: var(--blue); color: var(--on-blue); }
+  .mobile-switch button.has-clash { border-color: var(--red); color: var(--red-ink); }
+  .mobile-switch button.active.has-clash { background: var(--red); color: #fff; }
+
+  .day-tabs { display: flex; }
+  .timetable { grid-template-columns: 52px 1fr; }
+  .timetable .tt-dayhead:not(.current), .timetable .tt-day:not(.current) { display: none; }
+  .tt-day.current { border-left: 0; }
+  .event { font-size: 12px; line-height: 1.2; padding-top: 2px; padding-bottom: 2px; }
+  .event b { font-size: 14px; line-height: 1.15; }   /* three lines still fit in one block */
+  .ev-remove { width: 22px; height: 22px; line-height: 22px; font-size: 16px; }
+  .event b { padding-right: 22px; }
+  .tt-toolbar { align-items: stretch; }
+  .tt-terms { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 520px) {
+  /* Phones: the logo on its own row, the title under it, so neither is squeezed. */
+  .app-header .inner { padding: 12px 16px; flex-wrap: wrap; gap: 8px; }
+  .logo { width: 190px; }
+  .title { text-align: left; width: 100%; }
+  .title .kicker { font-size: 11px; }
+  .title h1 { font-size: 20px; }
+}
+
+@media (max-width: 420px) {
+}
+
+/* ---------- Print / PDF ---------- */
+
+.print-only { display: none; }
+
+@media print {
+  @page { size: A4 landscape; margin: 10mm; }
+  :root { --block-h: 50px; }
+  body { background: #fff; font-size: 11px; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .sidebar, .theme-toggle, .day-tabs, .mobile-switch, .notice, .app-footer > a, .hint, .ev-remove, .tt-panel > .bar { display: none !important; }
+  .student { display: block; padding: 0; }
+  .student .tt-panel { display: block !important; border: 0; }
+  .tt-inner { padding: 6px 0 0; }
+  /* Blocks are shorter on paper (50px) and the phone sizes (max-width: 860px) also apply
+     when printing: keep names at 12px with tighter lines so three lines still fit. */
+  .event { padding: 2px 4px; }
+  .event b { font-size: 12px; line-height: 1.15; padding-right: 0; }
+  .timetable { grid-template-columns: 52px repeat(5, minmax(0, 1fr)) !important; }
+  .tt-terms { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px; }
+  .timetable .tt-dayhead, .timetable .tt-day { display: block !important; }
+  .print-only { display: block; }
+  .print-list { margin-top: 10px; font-size: 10px; columns: 2; }
+  .print-list p { margin: 0 0 4px; break-inside: avoid; }
+}
+
+/* ---------- Admin ---------- */
+
+.admin {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 18px 20px;
+  display: grid;
+  gap: 16px;
+}
+.admin .panel { padding: 0; }
+.admin .panel-body { padding: 16px 18px; }
+.admin h2 { margin: 16px 0 6px; font-size: 20px; font-weight: 700; color: var(--blue-ink); }
+.admin h2:first-child { margin-top: 0; }
+.admin p.lead { margin: 0 0 12px; color: var(--muted); font-size: 14px; }
+
+.dropzone {
+  display: block;
+  border: 2px dashed var(--blue);
+  padding: 26px;
+  text-align: center;
+  color: var(--muted);
+  cursor: pointer;
+  background: var(--blue-tint);
+}
+.dropzone.hover { border-color: var(--purple-ink); background: var(--purple-tint); }
+.dropzone strong { color: var(--blue-ink); }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 4px; margin: 12px 0; }
+.stat { padding: 10px 12px; background: var(--blue-tint); }
+.stat:nth-child(even) { background: var(--purple-tint); }
+.stat .num { font-size: 26px; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
+.stat .lbl { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+
+.issues { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; }
+.issues li { padding: 7px 10px; font-size: 13px; border-left: 4px solid; }
+.issues li.error { background: var(--red-soft); color: var(--red-ink); border-color: var(--red); }
+.issues li.warning { background: var(--purple-tint); color: var(--purple-text); border-color: var(--purple-ink); }
+.issues li.info { background: var(--grey); color: var(--text-2); border-color: var(--border); }
+.issues-ok { background: var(--green-soft); color: var(--green); padding: 10px 12px; font-size: 14px; border-left: 4px solid var(--green); }
+
+.admin table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.admin th, .admin td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.admin th { background: var(--blue); color: var(--on-blue); font-weight: 600; }
+.table-wrap { overflow-x: auto; }
+.admin .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+.publish-form { display: grid; grid-template-columns: 2fr 1.5fr 1fr; gap: 10px; margin-top: 8px; }
+@media (max-width: 700px) { .publish-form { grid-template-columns: 1fr; } }
+.publish-status { margin: 10px 0 0; font-size: 14px; }
+.publish-status:empty { display: none; }
+.publish-status.ok { color: var(--green); }
+.publish-status.bad { color: var(--red-ink); }
+.publish-status.busy { color: var(--muted); }
+.admin details summary { cursor: pointer; font-weight: 600; color: var(--blue-ink); margin: 10px 0; }
+.steps { margin: 0; padding-left: 20px; font-size: 14px; }
+.steps li { margin-bottom: 4px; }
+
+
+/* ---------- Draft look: hand-drawn touches ---------- */
+
+/* Dashed grid: dashed hour lines and day lines */
+.tt-day { border-left-style: dashed; background-image: var(--grid-dash); background-size: 8px var(--block-h); background-repeat: repeat; }
+.tt-time { border-top-style: dashed; }
+/* Draft stamp, in front of the toolbar buttons; opens the drafts menu */
+.tt-toolbar { align-items: center; }
+.draft { position: relative; }
+.stamp {
+  font-family: "Caveat", cursive; color: var(--purple); background: transparent; cursor: pointer;
+  border: 3px solid var(--purple); border-radius: 9px; padding: 0 12px 2px; line-height: 1;
+  transform: rotate(-5deg); display: inline-flex; flex-direction: column; align-items: center;
+  transition: transform .15s;
+}
+.stamp:hover, .stamp[aria-expanded="true"] { opacity: 1; transform: rotate(-3deg) scale(1.03); }
+.stamp:focus-visible { outline: 2px solid var(--purple-ink); outline-offset: 4px; }
+.stamp-name { color: var(--purple-ink); font-size: 19px; font-weight: 700; max-width: 220px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.draft-menu {
+  position: absolute; z-index: 20; top: calc(100% + 8px); right: 0; min-width: 240px; max-width: calc(100vw - 32px);
+  background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-popover); padding: 6px;
+}
+.draft-menu .dm-title { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); padding: 4px 8px; }
+.draft-menu button { display: flex; align-items: baseline; gap: 6px; width: 100%; text-align: left; background: none; border: 0; padding: 7px 8px; font: inherit; font-size: 14px; cursor: pointer; color: var(--text); }
+.draft-menu button:hover { background: var(--purple-tint); }
+.draft-menu button small { color: var(--muted); }
+.draft-menu .dm-check { width: 14px; color: var(--purple-ink); font-weight: 700; }
+.draft-menu hr { border: 0; border-top: 1px solid var(--border); margin: 6px 0; }
+
+/* ---------- Light / dark theme ---------- */
+
+/* Theme toggle (design system ThemeToggle): a 32px square outline button at the top right of the
+   header, showing the theme it switches to (moon in light, sun in dark); the D key does the same. */
+.theme-toggle {
+  flex-shrink: 0; align-self: flex-start; display: inline-flex; align-items: center; justify-content: center;
+  width: 32px; height: 32px; padding: 0; border: 1px solid var(--on-header);
+  border-radius: var(--radius); background: transparent; color: var(--on-header); cursor: pointer;
+}
+.theme-toggle:hover { background: #05217F; }   /* darker on the blue header (design system: brand-exec) */
+@media screen {
+  :root[data-theme="dark"] .theme-toggle { border-color: var(--border); }
+  :root[data-theme="dark"] .theme-toggle:hover { background: #27282C; border-color: rgba(237, 237, 236, .28); }
+}
+.theme-toggle:focus-visible { outline: 2px solid var(--on-header); outline-offset: 2px; }
+.theme-toggle svg { width: 16px; height: 16px; }
+@media (max-width: 520px) { .theme-toggle { position: absolute; top: 12px; right: 16px; } }
+
+/* Dark colours, screen only: printing always uses the light ones. Brand blue and
+   Master purple stay the same; surfaces become near-black, text off-white. */
+:root[data-theme="light"] { color-scheme: light; }
+@media screen {
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    /* Automation Studio design system, dark theme: soft charcoal grounds, hairline edges,
+       motion.dev blue #3E98FF as the solid fill with charcoal text, no shadows. */
+    --page: #18191C;
+    --surface: #212226;
+    --grey: #222327;
+    --border: rgba(237, 237, 236, .14);
+    --text: #EDEDEC;
+    --text-2: #C9CAC6;
+    --muted: #A3A4A0;
+    --blue: #3E98FF;
+    --blue-ink: #3E98FF;
+    --blue-dark: #65ADFF;
+    --blue-tint: #132E50;
+    --on-blue: #18191C;
+    --header: #1E1F23;
+    --on-header: #EDEDEC;
+    --ring: #3E98FF;
+    --shadow-card: none;
+    --shadow-card-hover: none;
+    --shadow-popover: none;
+    --purple-ink: #C7A6FD;
+    --purple-tint: #29223D;
+    --purple-text: #DCCBFF;
+    --red-soft: #3B1F25;
+    --red-ink: #F29AA5;
+    --green: #3DBE9C;
+    --green-soft: #12302A;
+    --green-ink: #A6E6CC;
+    --amber-soft: #3A2A15;
+    --soft-white: rgba(0, 0, 0, .3);
+    --remove: #EDEDEC;
+    --on-remove: #131313;
+    --grid-dash: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='64' viewBox='0 0 8 64' preserveAspectRatio='none'%3E%3Cpath d='M0 0.5 H4' stroke='%233A3B3E' stroke-width='1' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+  }
+  /* Course colours: the light tints become dark mixes of each course's own colour. */
+  :root[data-theme="dark"] .event:not(.clash) { background: color-mix(in srgb, var(--ev-fg) 28%, var(--surface)); }
+  :root[data-theme="dark"] .ex-chip { background: color-mix(in srgb, var(--chip-fg) 26%, var(--surface)); }
+  :root[data-theme="dark"] .draft-menu { box-shadow: 0 8px 24px rgba(0, 0, 0, .55); }
+}
+
+/* ---------- Undergraduate site (undergraduate/, <html data-site="undergraduate">) ---------- */
+
+/* The accent becomes Verde Licenciaturas #6CC9CC (brand book p. 30: the national colour is
+   used when national and international programs appear together). The "purple" tokens keep
+   their names; the brand book gives no on-white shade, so --purple-ink is a darker teal
+   (4.5:1 on white) for text, outlines and the draft name. */
+:root[data-site="undergraduate"] {
+  --purple: #6CC9CC;
+  --purple-ink: #1F7F82;
+  --purple-tint: #E2F5F5;
+  --purple-text: #174A4C;
+}
+@media screen {
+  :root[data-site="undergraduate"][data-theme="dark"] {
+    --purple-ink: #8FDCDE;
+    --purple-tint: #16302F;
+    --purple-text: #BDEEEF;
+  }
+}
+
+/* ---------- Corners (Automation Studio design system, Dec 2026) ---------- */
+
+/* 4px on controls (buttons, fields, tabs, menu items, section rows), 8px on containers
+   (panels, cards, tiles, timetable frames, exam lists, menus, banners). */
+:root { --radius: 4px; --radius-card: 8px; --card-line: #DADADA; }
+@media screen { :root[data-theme="dark"] { --card-line: rgba(237, 237, 236, .14); } }
+
+.panel { border-radius: var(--radius-card); }
+.panel > .bar:first-child { border-radius: calc(var(--radius-card) - 1px) calc(var(--radius-card) - 1px) 0 0; }
+.notice, .banner { border-radius: var(--radius-card); }
+.mobile-switch { padding-top: 10px; padding-bottom: 10px; }
+
+.course-list { gap: 8px; }
+.course-card { border-radius: var(--radius-card); border: 1px solid var(--card-line); border-left-width: 5px; box-shadow: var(--shadow-card); }
+/* Courses not added yet: a thin even border, like the Nexus cards (padding keeps the text in line). */
+.course-card:not(.picking) { border-left-width: 1px; padding-left: 14px; }
+.ex-chip { border-radius: var(--radius); }
+
+.timetable { border-radius: var(--radius-card); overflow: hidden; }
+.event { border-radius: var(--radius); }
+.ex-list { border-radius: var(--radius-card); overflow: hidden; }
+
+.draft-menu { border-radius: var(--radius-card); }
+.draft-menu button { border-radius: var(--radius); }
+
+.dropzone { border-radius: var(--radius-card); }
+.stat { border-radius: var(--radius-card); }
+.issues li, .issues-ok { border-radius: var(--radius); }
+
+/* Admin: loading the timetable fetched from Bullet's API (scripts/fetch_bullet.py) */
+.bullet-draft { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border); }
+
+/* Admin: what students see now, at the top of each publish panel */
+.live-now { margin: 0 0 16px; padding: 10px 14px; border-left: 4px solid var(--blue); background: var(--grey); border-radius: var(--radius-card); font-size: 14px; color: var(--text); }
+
+/* ---------- Layout of November 2026 (from the UX design work, docs/ux) ---------- */
+
+/* Four blocks, each with its own blue bar: Draft and Course List on the left, Your courses and
+   the Preview (timetable with the exams under each trimester) on the right. */
+.sidebar { gap: 18px; }
+.list-panel { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+.main-col { min-width: 0; display: flex; flex-direction: column; gap: 18px; }
+
+/* Draft block: the stamp and the two buttons on one line. With an empty draft it is as tall as
+   Your courses, so the two blocks under them start level. */
+.draft-panel .tt-toolbar { margin: 0; padding: 10px; gap: 6px; flex-wrap: nowrap; min-height: 74px; }
+.draft-panel .actions { flex-wrap: nowrap; gap: 4px; }
+.draft-panel .btn.small { padding: 5px 7px; font-size: 12.5px; }
+
+/* The stamp shows the draft's name in capitals (the bar already says "Draft"): handwriting,
+   a hand-drawn frame whose lines cross at the corners, and an arrow because it opens a menu. */
+.stamp {
+  font-family: "Nanum Pen Script", "Caveat", cursive; font-weight: 400; color: var(--purple-ink);
+  border: 0; border-radius: 0; padding: 8px 26px 9px 10px; margin: 6px; line-height: 1.05;
+  position: relative; transform: none; flex-direction: row;
+}
+.stamp:hover, .stamp[aria-expanded="true"] { transform: scale(1.03); }
+.stamp::before, .stamp::after { content: ""; position: absolute; pointer-events: none; }
+.stamp::before { left: -6px; right: -6px; top: 0; bottom: 0; border-top: 2px solid var(--purple-ink); border-bottom: 2px solid var(--purple-ink); transform: rotate(-.7deg); }
+.stamp::after { top: -6px; bottom: -6px; left: 0; right: 0; border-left: 2px solid var(--purple-ink); border-right: 2px solid var(--purple-ink); transform: rotate(.6deg); }
+.stamp-name { font-size: 21px; font-weight: 400; text-transform: uppercase; letter-spacing: .05em; max-width: 121px; }
+.stamp-arrow {
+  position: absolute; right: 7px; top: 50%; width: 9px; height: 9px; margin-top: -7px;
+  border-right: 2.5px solid var(--purple-ink); border-bottom: 2.5px solid var(--purple-ink);
+  transform: rotate(45deg); transition: transform .15s, margin .15s;
+}
+.stamp[aria-expanded="true"] .stamp-arrow { transform: rotate(225deg); margin-top: -2px; }
+.draft-menu { left: 0; right: auto; }
+
+/* Course List: Search and Period on the first line, Program on the second. */
+.filters { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 8px 10px; padding: 10px 12px; }
+.filters .field-wide { grid-column: 1 / -1; }
+
+/* Courses not added yet: name, "+ Add" and one short line. */
+.cc-head h3 { min-width: 0; }
+.course-card.picking { background: var(--purple-tint); border-left-width: 5px; border-left-color: var(--purple-ink); cursor: default; }
+.dd-label { display: block; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; }
+
+/* A list of sections, one line each; the one pointed at is tried on the timetable. */
+.sec-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3px; margin-top: 4px; }
+.sec {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 8px; width: 100%; text-align: left;
+  background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 5px 8px; font-size: 13px; cursor: pointer;
+}
+.sec .ol { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sec small { flex-shrink: 0; font-size: 12px; color: var(--green-ink); }
+.sec.bad small { color: var(--red-ink); font-weight: 600; }
+.sec:hover, .sec:focus-visible { border-color: var(--blue); background: var(--blue-tint); outline: 0; }
+.sec.on { border-color: var(--blue); box-shadow: inset 3px 0 0 var(--blue); }
+.sec.on small { color: var(--muted); font-weight: 400; }
+
+/* Your courses: small tiles in the course colour. */
+.mine { padding: 12px 14px; min-height: 74px; display: flex; flex-direction: column; justify-content: center; }
+.mine-empty { margin: 0; font-size: 14px; color: var(--muted); }
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 6px; }
+.tile {
+  position: relative; min-width: 0; padding: 7px 26px 7px 9px; font-size: 12.5px; border-radius: var(--radius-card);
+  background: var(--course-bg); border-left: 5px solid var(--course-color);
+}
+.tile.conflict { box-shadow: inset 0 0 0 2px var(--red); }
+.tile > b { display: block; font-size: 14px; font-weight: 700; line-height: 1.2; }
+.tile-name { display: block; color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tile-x {
+  position: absolute; top: 4px; right: 4px; width: 18px; height: 18px; padding: 0; border: 0; border-radius: 50%;
+  background: var(--soft-white); color: var(--text); font-size: 15px; line-height: 18px; font-weight: 600; cursor: pointer;
+}
+.tile-x:hover, .tile-x:focus-visible { background: var(--remove); color: var(--on-remove); }
+.tile .one { display: block; margin-top: 5px; font-weight: 600; }
+.dd-btn {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px; width: 100%; margin-top: 4px;
+  text-align: left; background: var(--surface); color: var(--text); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 4px 8px; font-size: 13px; cursor: pointer;
+}
+.dd-btn span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dd-btn i { flex-shrink: 0; width: 6px; height: 6px; margin: -3px 2px 0; border-right: 2px solid var(--blue-ink); border-bottom: 2px solid var(--blue-ink); transform: rotate(45deg); transition: transform .15s; }
+.dd-btn[aria-expanded="true"] { border-color: var(--blue); }
+.dd-btn[aria-expanded="true"] i { transform: rotate(225deg); margin-top: 3px; }
+.dd-btn.pending { border-color: var(--purple-ink); box-shadow: 0 0 0 2px var(--purple-tint); }
+.dd-btn:focus-visible, .tile-x:focus-visible, .toast button:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.tile-info { display: flex; flex-wrap: wrap; gap: 2px 8px; margin-top: 5px; font-size: 12px; color: var(--text-2); }
+.tile-info:empty { display: none; }
+.tile-info em, .tile-info .clash { font-style: normal; font-weight: 600; color: var(--red-ink); }
+.tile-note { display: block; margin-top: 4px; font-size: 12px; color: var(--text-2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+/* The open dropdown floats over what is below the tile. */
+.tile .sec-list {
+  position: absolute; z-index: 15; top: calc(100% + 4px); left: -5px; width: max(100%, 300px); max-width: calc(100vw - 40px);
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-card); padding: 6px;
+  box-shadow: var(--shadow-popover);
+}
+.tile.to-left .sec-list { left: auto; right: 0; }
+
+/* Timetable: trimester headings in blue capitals with a line; an overlap is a red outline and a
+   warning sign on top of the course colour; a section being tried is dashed. */
+.tt-term h3 {
+  margin: 0 0 10px; padding: 0 2px 4px; font-size: 13px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: .1em; color: var(--blue-ink); border-bottom: 2px solid var(--blue);
+}
+.event.clash { background: var(--ev-bg); border-left-color: var(--ev-fg); }
+.event.clash b { color: inherit; }
+.warn { color: var(--red-ink); }
+.event.ghost { background: var(--surface); border: 2px dashed var(--ev-fg); border-radius: var(--radius); cursor: default; pointer-events: none; z-index: 2; }
+.event.ghost.bad { border-color: var(--red); }
+.event.ghost b { padding-right: 0; }
+.event.fading { opacity: .35; }
+
+/* Exams under each trimester's timetable: a small label and a list by date. Two exams on the
+   same day: pale red row and a red warning sign; the course names keep their colour. */
+.ex-season h4 { margin: 14px 0 6px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--text); }
+.ex-season h4 small { font-size: 12px; font-weight: 400; color: var(--muted); }
+.tt-term > .ex-season:first-of-type:not(:nth-child(3)) h4 { margin-top: 0; }
+
+/* "Draft cleared · Undo", for a few seconds after Clear all */
+.toast {
+  position: fixed; right: 22px; bottom: 22px; z-index: 50; display: flex; align-items: center; gap: 14px;
+  background: var(--remove); color: var(--on-remove); padding: 10px 14px 10px 16px; border-radius: var(--radius-card);
+  font-size: 15px; box-shadow: var(--shadow-popover);
+}
+.toast button { background: none; border: 0; border-left: 1px solid color-mix(in srgb, var(--on-remove) 35%, transparent); padding: 2px 0 2px 14px; color: inherit; font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; }
+
+@media screen {
+  :root[data-theme="dark"] .tile { background: color-mix(in srgb, var(--course-color) 26%, var(--surface)); }
+  :root[data-theme="dark"] .event.clash { background: color-mix(in srgb, var(--ev-fg) 28%, var(--surface)); }
+  :root[data-theme="dark"] .event.ghost { background: var(--surface); }
+  :root[data-theme="dark"] .tile .sec-list { box-shadow: 0 8px 24px rgba(0, 0, 0, .55); }
+}
+
+@media (max-width: 860px) {
+  /* Phones: the Draft block stays on top; below it, the course list or the timetable. */
+  .sidebar { display: contents; }
+  .student { gap: 12px; }
+  .main-col { gap: 12px; }
+  .student:not([data-view="courses"]) .list-panel { display: none; }
+  .student:not([data-view="timetable"]) .main-col { display: none; }
+  .tiles { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+  .toast { right: 12px; bottom: 12px; }
+}
+
+@media print {
+  .mine-panel, .toast, .event.ghost { display: none !important; }
+  .ex-chip { padding-right: 5px; }
+  /* The printed page is narrow enough for the phone rules above, which hide the timetable
+     unless the phone "Timetable" tab is open (Chrome printed a blank page): always show it. */
+  .student .main-col { display: block !important; }
+  .title .sub-intro { display: inline; }
+  .print-head { position: relative; }
+  .print-stamp { position: absolute; right: 8px; top: 2px; display: inline-flex; }
+  .print-stamp .stamp-name { max-width: none; }
+  .ex-season h4 { margin-top: 8px; }
+
+  /* Readable printout: page 1 = header + both trimester grids, large enough to read;
+     the exam lists and the course list follow. Compact header and banners leave room for the grids. */
+  :root { --block-h: 56px; }
+  /* Overlap and exam warnings print after the grids (the grids show overlaps in red anyway). */
+  .tt-inner { display: flex; flex-direction: column; }
+  .tt-inner > .banner { order: 2; margin-top: 6px; }
+  .tt-inner > .print-list { order: 3; font-size: 11px; }
+  .print-list h4 { column-span: all; margin: 4px 0 4px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; }
+  .app-header .inner { padding: 6px 12px; flex-wrap: nowrap; }
+  .logo { width: 150px; min-width: 150px; }
+  .app-header .title { width: auto; text-align: right; padding-bottom: 10px; }
+  .title .kicker { font-size: 9px; }
+  .title h1 { font-size: 18px; }
+  .title p { font-size: 10px; margin-top: 1px; }
+  .header-tabs { right: 12px; }
+  .beta-tab { font-size: 8px; padding: 1px 8px 0; }
+  .print-head h2 { font-size: 15px; }
+  .print-head p { margin: 0 0 4px !important; }
+  .print-stamp { top: -4px; transform: scale(.8); transform-origin: top right; }
+  .banner { font-size: 10px; padding: 3px 8px; margin-bottom: 4px; }
+  .banner ul { margin: 1px 0 0; }
+  .tt-term h3 { font-size: 11px; margin-bottom: 3px; }
+  .timetable { break-inside: avoid; }
+  .event b { font-size: 13px; }
+  .tt-term .ex-season { break-inside: avoid; }
+}
+
+/* ---------- Automation Studio design system (Dec 2026) ---------- */
+/* Chosen by the owner for the student pages: colours, corners, footer credit, dark theme, theme
+   toggle, monospace labels and motion. Schedule Sandbox is for students, so other parts of the
+   design system (header breadcrumb, legend, overlap colours) are not used. */
+
+/* Labels in Geist Mono (SIL OFL, vendored, latin subset, weights 400–600). */
+@font-face { font-family: "Geist Mono"; font-weight: 400 600; font-display: swap; src: url("../vendor/fonts/geist-mono.woff2") format("woff2"); }
+:root { --font-sans: "Barlow", "Segoe UI", system-ui, -apple-system, Arial, sans-serif; --sketch: #22409E; }
+@media screen { :root[data-theme="dark"] { --sketch: #A9B8EC; } }
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.svg-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+/* Small labels (bars, field labels, headings over lists, tabs, badges, buttons): Geist Mono,
+   uppercase, tracked 0.06em. Headings and body text stay Barlow. */
+.bar, .field, .list-divider, .tt-term h3, .ex-season h4, .dd-label, .tt-dayhead, .title .kicker, .beta-tab,
+.btn, .add-btn, .mobile-switch button, .day-tabs button, .draft-menu .dm-title, .stat .lbl, .admin th, .print-list h4 {
+  font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .06em; font-weight: 500;
+}
+.bar, .tt-term h3 { font-size: 12px; font-weight: 600; }
+.field, .list-divider, .ex-season h4, .dd-label, .tt-dayhead, .beta-tab, .add-btn, .btn.small, .draft-menu .dm-title, .stat .lbl { font-size: 11px; }
+.btn, .mobile-switch button, .day-tabs button, .title .kicker { font-size: 12px; }
+.list-divider, .tt-dayhead, .beta-tab { font-weight: 600; }
+.bar small, .ex-season h4 small, .tt-dayhead small { font-family: var(--font-sans); text-transform: none; letter-spacing: 0; }
+.field input, .field select { font-family: var(--font-sans); }
+
+/* Cards rise on hover (design system shadow-card-hover). */
+.course-card:hover { box-shadow: var(--shadow-card-hover); }
+
+/* The overlap summary sits under the timetables. */
+.tt-terms + .banner { margin: 14px 0 0; }
+
+/* Draft stamp: the preview's hand-drawn box (owner went back to it, Dec 2026), in dark blue (navy, owner)
+   (light blue in dark): box, name and arrow. */
+.stamp-name { color: var(--sketch); }
+.stamp::before { border-top-color: var(--sketch); border-bottom-color: var(--sketch); }
+.stamp::after { border-left-color: var(--sketch); border-right-color: var(--sketch); }
+.stamp-arrow { border-right-color: var(--sketch); border-bottom-color: var(--sketch); }
+.stamp:focus-visible { outline-color: var(--ring); }
+
+/* ">_ Automation Studio   © Católica Lisbon SBE 2026": the design system StudioCredit, spaced apart with no dot (owner, 08/12/2026), one short, quiet line (option C, owner, 06/12/2026), without the email on the student pages. */
+.studio-credit {
+  margin: 14px 0 0; padding-top: 20px; border-top: 1px solid var(--border);
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 16px;
+  font-size: 12px; line-height: 16px; color: var(--muted); text-align: center;
+}
+.sc-studio { display: inline-flex; align-items: center; gap: 5px; text-transform: uppercase; letter-spacing: .04em; font-size: 11px; }   /* AUTOMATION STUDIO in capitals (owner, 06/12/2026) */
+.sc-copy { font-weight: 400; }
+.prompt-mark { flex: none; width: 12px; height: 12px; fill: #FFFFFF; overflow: hidden; } .prompt-mark .pm-ground { fill: #0061FF; }   /* the >_ in white on an Azul Institucional square, as the favicon, in both themes */
+@media print { .studio-credit { display: none !important; } }
+
+/* Add button: "Added" with a check. */
+.ck { width: 12px; height: 12px; margin-left: 4px; vertical-align: -1px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.add-btn .when-idle { display: inline-block; }
+
+/* Motion: enter ("this is new"), press ("I heard you"), move. Plays once; nothing moves
+   under reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .btn:active, .mobile-switch button:active, .day-tabs button:active { transform: translateY(1px); }
+  .add-btn { transition: transform 150ms var(--ease-studio); }
+  .add-btn:active { transform: scale(.94); }
+  .add-btn.just-added .when-idle { animation: ds-swap 250ms var(--ease-studio) both; }
+  .add-btn.just-added .ck path { stroke-dasharray: 24; stroke-dashoffset: 24; animation: ds-draw 250ms var(--ease-studio) 120ms forwards; }
+  .tile.enter { animation: ds-tile-in 700ms var(--ease-spring) both; }
+  .tile { transition: transform 150ms var(--ease-studio); }
+  .tile:not(.open):hover { transform: translateY(-2px); }
+  .tile-x { transition: transform 150ms var(--ease-spring); }
+  .tile-x:hover { transform: scale(1.12); }
+  .tile-x:active { transform: scale(.85); }
+  .event.clash.pulse { animation: ds-pulse 400ms var(--ease-studio); }
+  .event.ghost { animation: ds-fade 150ms ease-out; }
+  .draft-menu, .tile .sec-list { animation: ds-pop 200ms var(--ease-studio); transform-origin: top left; }
+  .toast { animation: ds-toast 500ms var(--ease-studio); }
+  .theme-toggle svg.turn-in { animation: ds-turn 250ms var(--ease-studio); }
+}
+@keyframes ds-swap { from { opacity: 0; transform: scale(.8); filter: blur(3px); } }
+@keyframes ds-draw { to { stroke-dashoffset: 0; } }
+@keyframes ds-tile-in { from { opacity: 0; transform: translateY(8px) scale(.92); filter: blur(6px); } }
+@keyframes ds-pulse { 0% { transform: scale(.85); } 60% { transform: scale(1.06); } 100% { transform: none; } }
+@keyframes ds-fade { from { opacity: 0; } }
+@keyframes ds-pop { from { opacity: 0; transform: scale(.95); } }
+@keyframes ds-toast { from { opacity: 0; transform: translateY(16px); } }
+@keyframes ds-turn { from { opacity: 0; transform: rotate(-90deg) scale(.6); } }
+
+/* Phones: the wider monospace labels don't fit beside the stamp, so the two draft buttons stack. */
+@media (max-width: 520px) { .draft-panel .actions { flex-direction: column; } .draft-panel .btn.small { padding: 4px 8px; } }
+
+/* ---------- Two steps (undergraduate, site.twoSteps) ---------- */
+/* Step 1: tick the program courses Student Affairs enrolled you in (locked in every draft);
+   step 2: add electives. The step bar sits under the Course List bar. */
+.stepper { display: none; }
+[data-site] .stepper { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 10px 12px 0; }
+.step {
+  display: flex; align-items: center; gap: 7px; min-width: 0; padding: 6px 8px; cursor: pointer;
+  border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); color: var(--muted);
+  font-family: var(--font-mono); font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: .06em; text-align: left;
+}
+.step .num {
+  flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px;
+  border-radius: 50%; border: 1px solid currentColor; font-size: 10px;
+}
+.step small { font-size: 10px; text-transform: none; letter-spacing: 0; }
+.step.on { border-color: var(--blue); background: var(--blue-tint); color: var(--blue-ink); }
+.step.on .num { background: var(--blue); border-color: var(--blue); color: var(--on-blue); }
+.step.done { color: var(--text); }
+.step.done .num { background: var(--green); border-color: var(--green); color: #fff; }
+.step:hover { border-color: var(--blue); }
+.step:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.sidebar.step-1 .filters { display: none; }
+
+.step1 { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }   /* section lists never wider than the panel */
+.pc-intro { margin: 0; font-size: 13px; color: var(--muted); }
+.pc-row { border: 1px solid var(--card-line); border-radius: var(--radius-card); background: var(--grey); padding: 8px 10px; }
+.pc-row.on { background: var(--surface); border-color: var(--blue); }
+.pc-row label { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; }
+.pc-row input[type="checkbox"] { width: 17px; height: 17px; margin: 2px 0 0; accent-color: var(--blue); flex-shrink: 0; }
+.pc-row b { display: block; font-size: 14px; font-weight: 600; line-height: 1.25; }
+.pc-row small { display: block; font-size: 12px; color: var(--muted); }
+.pc-sec, .pc-one { display: block; width: 100%; margin-top: 6px; font-size: 13px; }
+.pc-sec { padding: 5px 8px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); color: var(--text); }
+.pc-sec.pending { border-color: var(--purple-ink); box-shadow: 0 0 0 2px var(--purple-tint); }
+.pc-one { color: var(--text-2); padding-left: 27px; }
+.pc-error { margin: 0; font-size: 13px; color: var(--red-ink); font-weight: 600; }
+.pc-go { width: 100%; margin-top: 0; position: sticky; top: 0; z-index: 3; box-shadow: 0 0 0 6px var(--surface); }  /* stays under the steps while the list scrolls */
+.pc-skip { justify-self: start; background: none; border: 0; padding: 0; color: var(--blue-ink); text-decoration: underline; cursor: pointer; font-size: 13px; }
+
+/* Locked program courses: a padlock instead of the ×, and they can't be dragged off. */
+.lock-ic { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.tile-lock { position: absolute; top: 5px; right: 6px; color: var(--text-2); display: inline-flex; }
+.ev-lock { position: absolute; bottom: 3px; right: 3px; color: var(--text-2); display: inline-flex; }
+.event.locked { cursor: default; }
+.ex-chip.locked { padding-right: 5px; cursor: default; }
+@media print { .stepper, .ev-lock, .tile-lock { display: none !important; } }
+
+/* ---------- Header like the Studio tools (design system ToolHeader, Dec 2026) ---------- */
+/* Logo alone on top with the theme toggle on the right; the title on the left with square tags
+   (program, Beta in the program colour); the description under a thin line; the program line
+   (Master purple, Undergraduate green) under the header tells the two sites apart. */
+.app-header .inner { display: block; max-width: 1440px; padding: 16px 20px 24px; }
+.th-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; padding-bottom: 20px; }
+.app-header .logo { width: 200px; min-width: 0; }
+.app-header .theme-toggle { position: static; align-self: center; }
+.th-title-row { display: flex; align-items: flex-end; flex-wrap: wrap; gap: 8px 12px; }   /* no line under the title: the program line is enough (owner) */
+.th-title-row h1 { margin: 0; font-size: 32px; line-height: 40px; font-weight: 700; }
+/* The title starts the page again (owner, 11 Dec 2026): looks exactly like the title, no underline on hover (owner). */
+.th-home, .th-home:hover { color: inherit; text-decoration: none; }
+.th-home:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; border-radius: 4px; }
+.th-tag {
+  align-self: center; display: inline-flex; align-items: center; height: 20px; padding: 0 8px; box-sizing: border-box;
+  border: 1px solid var(--on-header); border-radius: 0; font-family: var(--font-mono); font-size: 11px; font-weight: 500;
+  text-transform: uppercase; letter-spacing: .06em; white-space: nowrap;
+}
+.th-beta { background: var(--purple); border-color: var(--purple); color: var(--ink); }
+.th-desc { margin: 6px 0 0; max-width: 860px; font-size: 14px; line-height: 20px; font-weight: 300; }
+.th-desc strong { font-weight: 600; }
+.th-desc a { color: var(--on-header); }
+@media (max-width: 520px) {
+  .app-header .inner { padding: 12px 16px 18px; }
+  .th-top { padding-bottom: 14px; }
+  .th-title-row h1 { font-size: 24px; line-height: 30px; }
+}
+@media (max-width: 860px) { .th-desc .sub-intro { display: none; } }
+@media print {
+  .app-header .inner { padding: 6px 12px 8px; }
+  .th-top { padding-bottom: 4px; }
+  .app-header .logo { width: 150px; }
+  .th-title-row { padding-bottom: 4px; }
+  .th-title-row h1 { font-size: 18px; line-height: 22px; }
+  .th-tag { height: 14px; font-size: 8px; padding: 0 5px; }
+  .th-desc { margin-top: 4px; font-size: 10px; line-height: 13px; }
+  .th-desc .sub-intro { display: inline; }
+}
+
+/* ---------- Trimmed page (undergraduate, site.trim, Dec 2026: "only what's needed") ---------- */
+/* Section titles are quiet (design system SectionHeading): a small mono label over a thin blue
+   line, instead of solid blue bars; the blue is kept for the day row and the main buttons. */
+[data-site] .panel > .bar {
+  background: none; color: var(--text); text-align: left; margin: 0 14px; padding: 12px 0 7px;
+  border-bottom: 1px solid var(--blue); border-radius: 0;
+}
+[data-site] .sidebar.drop-remove .bar { background: none; color: var(--remove); border-bottom: 2px solid var(--remove); }
+[data-site] .tt-term h3 { border-bottom-width: 1px; }
+/* Search on its own, with Period and Program behind one "Filter" button. */
+[data-site] .filters { grid-template-columns: minmax(0, 1fr); }
+.search-row { display: flex; gap: 6px; }
+.search-row input {
+  flex: 1; min-width: 0; padding: 7px 9px; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--surface); color: var(--text); font-family: var(--font-sans); font-size: 14px;
+}
+.search-row input:focus { outline: 2px solid var(--ring); outline-offset: 2px; }
+#filter-toggle.is-on { background: var(--blue-tint); }
+.filter-fields { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 8px 10px; }
+.filter-fields select { text-overflow: ellipsis; }
+/* "Times to be confirmed" once per exam list, on the right of its heading. */
+.ex-season h4 .tbc { float: right; color: var(--muted); }
+
+/* ---------- Chips and solid blocks (undergraduate, owner's choice "B + 2", Dec 2026) ---------- */
+/* Your courses: one compact strip of chips (course colour outline, short name + section). */
+[data-site] .tiles { display: flex; flex-wrap: wrap; gap: 6px; }
+[data-site] .tile {
+  display: inline-flex; align-items: center; gap: 6px; padding: 4px 6px 4px 9px; font-size: 13px;
+  background: var(--surface); border: 1.5px solid var(--course-color); border-left-width: 1.5px; border-radius: var(--radius);
+}
+[data-site] .tile > b { font-size: 13px; white-space: nowrap; }
+[data-site] .tile .one { margin: 0; font-weight: 400; color: var(--text-2); white-space: nowrap; }
+[data-site] .tile .dd-btn {
+  width: auto; margin: 0; padding: 1px 4px; gap: 5px; border-color: transparent; background: none; color: var(--text-2);
+}
+[data-site] .tile .dd-btn:hover { border-color: var(--border); }
+[data-site] .tile .dd-btn.pending { border-color: var(--purple-ink); color: var(--text); }
+[data-site] .tile-info, [data-site] .tile-note { display: none; }
+[data-site] .tile.conflict { box-shadow: none; border-color: var(--red); }
+[data-site] .tile.conflict > b { color: var(--red-ink); }
+[data-site] .tile.conflict > b::before { content: "⚠ "; }
+[data-site] .tile-x, [data-site] .tile-lock { position: static; order: 9; flex: none; }
+[data-site] .tile-x { width: 18px; height: 18px; background: none; }
+[data-site] .tile .sec-list { left: -2px; }
+/* Grid: blocks filled with the type colour (program blue, electives green), text in its pair. */
+[data-site] .event:not(.ghost) { background: var(--ev-fg); color: var(--ev-on); border-left: 0; }
+[data-site] .event:not(.ghost) b { color: inherit; }
+[data-site] .event .ev-lock { color: inherit; opacity: .85; }
+/* Overlapping classes: raspberry stripes (owner's choice "E", Dec 2026). */
+[data-site] .event.clash:not(.ghost) { background: repeating-linear-gradient(135deg, #CC4A59 0 6px, #B83E4D 6px 12px); color: #FFFFFF; box-shadow: none; }
+[data-site] .event.clash .warn { color: inherit; }
+@media screen {
+  :root[data-theme="dark"][data-site] .tile { background: var(--surface); }
+  :root[data-theme="dark"][data-site] .event:not(.ghost):not(.clash) { background: var(--ev-fg); }
+  :root[data-theme="dark"][data-site] .event.clash:not(.ghost) { background: repeating-linear-gradient(135deg, #CC4A59 0 6px, #B83E4D 6px 12px); }
+}
+.pc-row[draggable] { cursor: grab; }
+.pc-row.dragging { opacity: .4; }
+/* Undergraduate step 2: course cards with a tick box (no "+ Add"), like the step 1 rows. */
+.cc-tick { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; }
+.cc-tick input { width: 17px; height: 17px; margin: 2px 0 0; accent-color: var(--blue); flex-shrink: 0; cursor: pointer; }
+.cc-tick h3 { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.25; }
+.cc-tick .cc-meta { display: block; }
+.tick-card.is-added { border-color: var(--blue); background: var(--surface); }
+
+/* ---------- Two clear steps (undergraduate, Dec 2026) ---------- */
+/* Step 1 "Mandatory" in Institutional Blue, step 2 "Electives" in Verde Licenciaturas, the colours of
+   their blocks on the timetable. Each step is a larger tab: "STEP n" over its name, arrow between. */
+[data-site] .stepper { grid-template-columns: 1fr auto 1fr; align-items: stretch; gap: 6px; padding: 12px 12px 2px; }
+.step-arrow { align-self: center; color: var(--muted); font-size: 16px; }
+.step { --st: var(--blue); --st-ink: var(--blue-ink); --st-tint: var(--blue-tint); --st-on: var(--on-blue);
+  padding: 8px 10px; border-width: 1px; border-bottom-width: 3px; font-family: var(--font-sans); font-size: 15px; font-weight: 700;
+  text-transform: none; letter-spacing: 0; color: var(--muted); }
+.step[data-step="2"] { --st: var(--purple); --st-ink: var(--purple-ink); --st-tint: var(--purple-tint); --st-on: #0B3D3E; }
+.step .st { display: flex; flex-direction: column; line-height: 1.15; min-width: 0; }
+.step .st small { font-family: var(--font-mono); font-size: 10px; font-weight: 500; text-transform: uppercase; letter-spacing: .08em; }
+.step .num { width: 22px; height: 22px; font-size: 12px; font-family: var(--font-mono); }
+.step.on { border-color: var(--st); background: var(--st-tint); color: var(--st-ink); }
+.step.on .num { background: var(--st); border-color: var(--st); color: var(--st-on); }
+.step.done { color: var(--st-ink); border-bottom-color: var(--st); }
+.step.done .num { background: var(--st); border-color: var(--st); color: var(--st-on); }
+.step:hover { border-color: var(--st); }
+@media screen { :root[data-theme="dark"] .step.on { background: color-mix(in srgb, var(--st) 18%, var(--surface)); } }
+/* Step 1 list in blue, step 2 list in green. */
+.list-divider.elec { color: var(--purple-ink); border-bottom-color: var(--purple); }
+/* Elective cards: the same template as the mandatory rows of step 1, ticked ones outlined in green. */
+.course-card.tick-card { border: 1px solid var(--card-line); border-radius: var(--radius-card); background: var(--grey);
+  padding: 8px 10px; box-shadow: none; }
+.tick-card .cc-tick h3 { font-size: 14px; font-weight: 600; line-height: 1.25; }
+.tick-card .cc-meta { font-size: 12px; color: var(--muted); margin-top: 0; }
+.tick-card .cc-tick input { accent-color: var(--purple-ink); }
+.course-card.tick-card.is-added, .course-card.tick-card.picking { background: var(--surface); border-color: var(--purple); }
+.tick-card .cc-body { margin-top: 6px; }
+/* Full course names on the undergraduate timetable: up to three lines, then "…" (the full name is in the tooltip). */
+[data-site] .event b { font-size: 11px; line-height: 1.15; overflow-wrap: normal; word-break: normal; hyphens: none;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+/* The section (shift number) on its own line under the course name (owner, Dec 2026): the name then gets two lines. */
+[data-site] .event b { -webkit-line-clamp: 2; }
+.event .ev-sec { display: block; font-size: 11px; line-height: 1.15; font-weight: 400; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* Steps as consecutive process arrows (owner, Dec 2026): two chevrons that fit into each other.
+   Current step filled in its colour, done step tinted, the other grey. */
+[data-site] .stepper { grid-template-columns: 1fr 1fr; gap: 0; }
+.step-arrow { display: none; }
+.step { border: 0; border-radius: 0; padding: 9px 24px 9px 12px; background: var(--grey); color: var(--muted); }
+.step[data-step="1"] { clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 0 100%); border-radius: var(--radius) 0 0 var(--radius); }
+.step[data-step="2"] { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 14px 50%); margin-left: -11px; padding-left: 26px; border-radius: 0 var(--radius) var(--radius) 0; }
+.step.on { background: var(--st); color: var(--st-on); }
+.step.on .num { background: var(--st-on); border-color: var(--st-on); color: var(--st); }
+.step.done { background: var(--st-tint); color: var(--st-ink); }
+.step:not(.on):hover { background: var(--st-tint); color: var(--st-ink); }
+.step:focus-visible { outline: 0; box-shadow: inset 0 0 0 2px var(--ring); }
+@media screen { :root[data-theme="dark"] .step.on { background: var(--st); } }
+
+/* ---------- Mandatory green, electives purple (undergraduate, owner, Dec 2026) ---------- */
+/* Blue stays for buttons and commands; mandatory courses are Verde Licenciaturas, electives brand orange
+   (Inovação #ED9438; purple is the Master colour), everywhere: steps, list, chips, timetable blocks (TYPE_COLORS) and exam chips. */
+:root { --mand: #22409E; --mand-ink: #22409E; --mand-tint: #E2E6F2; --mand-on: #FFFFFF;
+  --elec: #6CC9CC; --elec-ink: #1F7F82; --elec-tint: #E2F5F5; --elec-on: #0B3D3E; }
+@media screen { :root[data-theme="dark"] { --mand-ink: #A9B8F0; --mand-tint: #1C2440; --elec-ink: #8FDCDE; --elec-tint: #183A3B; } }
+.step[data-step="1"] { --st: var(--mand); --st-ink: var(--mand-ink); --st-tint: var(--mand-tint); --st-on: var(--mand-on); }
+.step[data-step="2"] { --st: var(--elec); --st-ink: var(--elec-ink); --st-tint: var(--elec-tint); --st-on: var(--elec-on); }
+.step[data-step="2"] { padding-left: 26px; }
+[data-site] .step1 .list-divider { color: var(--mand-ink); border-bottom-color: var(--mand); }
+.list-divider.elec { color: var(--elec-ink); border-bottom-color: var(--elec); }
+.pc-row.on { border-color: var(--mand); }
+.pc-row input[type="checkbox"] { accent-color: var(--mand-ink); }
+.tick-card .cc-tick input { accent-color: var(--elec-ink); }
+.course-card.tick-card.is-added, .course-card.tick-card.picking { border-color: var(--elec); }
+/* Theme toggle at the bottom right of the header box (owner, Dec 2026), level with its last line. */
+.app-header .theme-toggle { position: absolute; right: 20px; bottom: 24px; }
+.th-desc { padding-right: 48px; }
+@media (max-width: 520px) { .app-header .theme-toggle { right: 16px; bottom: 18px; top: auto; } }
+
+/* Exam chips like the "Your courses" chips (undergraduate, owner, Dec 2026): outlined in the course's
+   colour (green mandatory, orange electives) on white, padlock or ×; an exam overlap is red with ⚠. */
+[data-site] .ex-chip {
+  display: inline-flex; align-items: center; gap: 6px; padding: 3px 6px 3px 8px; font-size: 13px; font-weight: 600;
+  background: var(--surface); color: var(--text); border: 1.5px solid var(--chip-fg); border-radius: var(--radius); overflow: visible;
+}
+[data-site] .ex-chip .ev-remove { position: static; transform: none; flex: none; width: 18px; height: 18px; line-height: 18px; background: none; }
+[data-site] .ex-chip .ev-remove:hover { background: var(--remove); color: var(--on-remove); }
+[data-site] .ex-chip.clash { box-shadow: none; border-color: var(--red); color: var(--red-ink); }
+.ex-lock { display: inline-flex; color: var(--text-2); }
+@media screen { :root[data-theme="dark"][data-site] .ex-chip { background: var(--surface); } }
+/* Footer disclaimer, quiet like the rest of the trimmed page (undergraduate, owner, Dec 2026): no tinted
+   band; "Disclaimer" as a small mono label, the sentence in muted text. */
+[data-site] .beta-note { background: none; border: 0; padding: 18px 20px 0; font-size: 13px; color: var(--muted); }
+[data-site] .beta-note strong {
+  margin-right: 6px; font-family: var(--font-mono); font-size: 11px; font-weight: 500; text-transform: uppercase;
+  letter-spacing: .08em; color: var(--text);
+}
+/* Step arrows (owner, Dec 2026): mono capitals like the other controls, one fixed height, and motion "D":
+   when the page opens the two arrows slide in one after the other, then stay still. */
+.step { position: relative; overflow: hidden; height: 40px; padding-top: 0; padding-bottom: 0; font-family: var(--font-mono);
+  font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: .08em; }
+.step .st { display: inline-flex; line-height: 1; }
+.step .num { display: none; width: 18px; height: 18px; font-size: 11px; }
+.step.done .num { display: inline-flex; }
+@media (prefers-reduced-motion: no-preference) {
+  .step { animation: step-in 520ms var(--ease-spring) both; }
+  .step[data-step="2"] { animation-delay: 160ms; }
+}
+@keyframes step-in { from { opacity: 0; transform: translateX(-16px); } to { opacity: 1; transform: none; } }
+/* Exam season headings like the trimester headings (owner, Dec 2026): blue mono capitals over a thin blue line. */
+[data-site] .ex-season h4 { color: var(--text); padding: 0 2px 4px; border-bottom: 1px solid var(--blue); margin-bottom: 8px; }
+[data-site] .ex-season h4 small { color: var(--blue-ink); font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; }
+/* "EXAMS" set like the panel titles ("WEEKLY TIMETABLE"): 12px mono capitals, semibold, black, thin blue line. */
+[data-site] .ex-season h4 { font-size: 12px; font-weight: 600; letter-spacing: .06em; color: var(--text); padding: 0 0 7px; }
+[data-site] .ex-season h4 small { font-size: 12px; font-weight: 600; letter-spacing: .06em; }
+/* More room between the step arrows and the list under them (owner). */
+[data-site] .stepper { padding-bottom: 14px; }
+/* A finished step stays in its full colour, without a tick (owner). */
+.step.done { background: var(--st); color: var(--st-on); }
+/* A finished Mandatory step shows a padlock: those courses are now locked (owner). */
+.step-lock { display: none; position: relative; z-index: 1; }
+.step.done .step-lock:not(.step-unlock) { display: inline-flex; }
+.step.on .step-unlock { display: inline-flex; }   /* open padlock while choosing (owner) */
+.step-lock .lock-ic { width: 13px; height: 13px; }
+/* The arrows are plain step tabs (owner, 7 Dec 2026): the current step is not a button to press;
+   pointing at the other one fills it in its colour (the done step darkens a little). */
+.stepper .step[aria-current] { cursor: default; }
+.stepper .step:not([aria-current]):not(.done):hover { background: var(--st); color: var(--st-on); }
+.stepper .step.done:not([aria-current]):hover { filter: brightness(.9); }
+
+/* Master: mandatory courses in Master purple (owner, 5 Dec 2026); undergraduate keeps Verde Licenciaturas. */
+:root[data-site="master"] { --elec: #B78BFC; --elec-ink: #6E45D6; --elec-tint: #F1E9FE; --elec-on: #2A1458; }
+@media screen { :root[data-site="master"][data-theme="dark"] { --elec-ink: #CDB0FF; --elec-tint: #2E2445; } }
+/* Step 1 program list: long program names (Master) never widen the panel. */
+.step1 { min-width: 0; }
+.step1 .field, #my-program, #my-period { min-width: 0; max-width: 100%; }
+#my-program, #my-period { width: 100%; text-overflow: ellipsis; }
+
+
+/* ---------- Printed page in the new design (owner, Dec 2026) ---------- */
+/* Same quiet titles as on screen (mono label over a thin blue line); the draft name is only in
+   the stamp; "Your courses" = one line per course with a bar in its type colour. */
+.print-title { display: none; }
+@media print {
+  [data-site] .print-head { padding: 4px 0 0; }
+  [data-site] .print-title {
+    display: block; font-family: "Geist Mono", ui-monospace, monospace; font-size: 12px; font-weight: 600;
+    letter-spacing: .06em; text-transform: uppercase; color: #131313;
+    padding: 6px 0 6px; margin: 0 0 8px; border-bottom: 1px solid var(--blue); width: calc(100% - 150px);
+  }
+  [data-site] .print-stamp { top: 0; }
+  [data-site] .print-list { columns: 2; column-gap: 24px; }
+  [data-site] .print-list h4 {
+    font-family: "Geist Mono", ui-monospace, monospace; font-size: 12px; font-weight: 600; letter-spacing: .06em;
+    color: #131313; padding-bottom: 6px; margin: 6px 0 8px; border-bottom: 1px solid var(--blue);
+  }
+  [data-site] .print-list p { margin: 0 0 6px; padding: 2px 0 2px 8px; border-left: 3px solid #DADADA; line-height: 1.35; }
+  [data-site] .print-list p.pl-mand { border-left-color: var(--mand); }
+  [data-site] .print-list p.pl-elec { border-left-color: var(--elec); }
+  [data-site] .print-list .pl-sec {
+    font-family: "Geist Mono", ui-monospace, monospace; font-size: 10px; border: 1px solid #DADADA;
+    border-radius: 4px; padding: 0 4px; margin-left: 4px; white-space: nowrap;
+  }
+  [data-site] .print-list .pl-when { display: block; color: #595959; }
+}
+
+/* The current step's tip, right under the arrows (owner): quiet muted line. */
+.step-tip { margin: -4px 14px 10px; font-size: 13px; line-height: 1.4; color: var(--muted); }
+@media print { .step-tip { display: none !important; } }
+
+/* Step names inside the tip: mono capitals in the step colours, linked to the arrows above
+   (pointing at one lifts its arrow; no underline, owner). */
+.tip-step {
+  font: 600 12px/1 var(--font-mono); letter-spacing: .06em; text-transform: uppercase;
+  background: none; border: 0; margin: 0; cursor: pointer; position: relative;
+  color: var(--mand-ink); vertical-align: baseline;
+}
+.tip-step[data-goto="2"] { color: var(--elec-ink); }
+.tip-step:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; border-radius: 2px; }
+.step { transition: background-color 200ms, color 200ms; }
+/* Pointing at a step name in the tip fills its arrow with the step colour (owner: not white); the arrows
+   stay in line (no lift) and the words have no background (owner). */
+.step.peek { background: var(--st); color: var(--st-on); }
+.tip-step { padding: 0 1px; }
+
+/* "Your courses" by period (owner's choice "B"): one column per trimester, like the grids below;
+   semester courses in one row across both. Columns stack where the grids stack. */
+.mine-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 10px 14px; width: 100%; }
+.mine-span { grid-column: 1 / -1; }
+.mine-head {
+  font: 500 11px/1 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--blue-ink);
+  margin: 0 0 6px;
+}
+.mine-none { margin: 0; font-size: 12px; color: var(--muted); }
+@media (max-width: 860px) { .mine-cols { grid-template-columns: 1fr; } }
+
+/* A saved course whose section is no longer offered (owner, Dec 2026): orange warning box on top of
+   "Your courses and sections" with a dashed chip and its section dropdown. Orange = brand warning colour. */
+.mine-warn { border: 1px solid #ED9438; background: #FDF3E8; border-radius: 6px; padding: 8px 10px; margin-bottom: 12px; width: 100%; }
+.mine-warn-head { font: 500 11px/1 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: #8A4D0F; margin-bottom: 6px; }
+.mine-warn p { margin: 0 0 8px; font-size: 12px; color: #5C3A12; }
+[data-site] .mine-warn .tile { border-style: dashed; border-color: #ED9438; }
+[data-site] .mine-warn .tile .dd-btn.pending { border-color: var(--border); background: var(--surface); }
+@media screen {
+  :root[data-theme="dark"] .mine-warn { background: #3A2A17; }
+  :root[data-theme="dark"] .mine-warn-head { color: #F5B26B; }
+  :root[data-theme="dark"] .mine-warn p { color: #F3D9B8; }
+}
+
+/* Step 1: the chosen section of a locked course, as a button that opens the section list (owner: the
+   dashed preview must show when changing it, which a dropdown cannot do). */
+.pc-change { width: 100%; justify-content: space-between; text-align: left; font-size: 13px; }
+.pc-change span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+
+/* The section the student has now, highlighted in the list (owner): tinted in the course type's colour. */
+[data-site] .sec.on { background: var(--elec-tint); border-color: var(--elec); box-shadow: inset 3px 0 0 var(--elec); font-weight: 600; }
+[data-site] .pc-row .sec.on { background: var(--mand-tint); border-color: var(--mand); box-shadow: inset 3px 0 0 var(--mand); }
+[data-site] .sec.on small { color: var(--text); font-weight: 600; }
+@media screen { :root[data-theme="dark"][data-site] .sec.on { background: color-mix(in srgb, var(--elec) 20%, var(--surface)); }
+  :root[data-theme="dark"][data-site] .pc-row .sec.on { background: color-mix(in srgb, var(--mand) 35%, var(--surface)); } }
+
+/* ---------- Suggest an elective (step 2, both sites, Dec 2026) ---------- */
+/* A button above the electives; open, a box in the elective colour with one elective that fits
+   (shown dashed on the timetable), "Add" and "Another". */
+.suggest { display: flex; align-items: center; gap: 10px; margin: 2px 0 10px; }
+.suggest-hint { font-size: 12px; color: var(--muted); }
+.suggest.on {
+  display: block; padding: 10px 12px; border: 1.5px dashed var(--elec); border-radius: 8px;
+  background: var(--elec-tint);
+}
+.suggest-top { display: flex; align-items: center; justify-content: space-between; }
+.suggest-label {
+  font-family: var(--font-mono, 'Geist Mono', monospace); font-size: 11px; letter-spacing: .06em;
+  text-transform: uppercase; color: var(--elec-ink);
+}
+.suggest-close {
+  border: 0; background: none; color: var(--text); font-size: 18px; line-height: 1; padding: 0 2px; cursor: pointer;
+}
+.suggest-close:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.suggest.on h3 { margin: 4px 0 2px; font-size: 15px; }
+.suggest.on .cc-meta { display: block; }
+.suggest-acts { display: flex; gap: 6px; margin-top: 8px; }
+.suggest-none { margin: 6px 0 0; font-size: 13px; color: var(--text-2); }
+@media (prefers-reduced-motion: no-preference) {
+  .suggest.on { animation: suggest-in .18s ease-out; }
+  @keyframes suggest-in { from { opacity: 0; transform: translateY(-3px); } }
+}
+
+/* Step 1's Program and Period above the step arrows (owner, 7 Dec 2026); step 2's search and Period
+   (.filters) take the same place, so the arrows always sit under Period. */
+.step1-fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 10px 12px 0; }
+.step1-fields:empty, .sidebar:not(.step-1) .step1-fields { display: none; }
+.step1-fields .field { min-width: 0; }
+[data-site] .list-panel .filters { border-bottom: 0; }
+.step1-fields .step-tip { margin: 0 2px 2px; }
+.step1-period { padding-top: 0; padding-bottom: 4px; }
+/* Step 2: Search, the tip, the arrows, then Period under them (owner, 9 Dec 2026). */
+[data-site] .list-panel .filters:not(.filters-period) { padding-bottom: 8px; }
+[data-site] .list-panel .filters-period { padding-top: 0; padding-bottom: 4px; }
+.sidebar:not(.step-1) .step-tip { margin: 0 14px 8px; }
+
+/* ---------- Printout in line with the Sandbox design system (owner, 9 Dec 2026) ---------- */
+/* Same tokens as on screen: 8px containers, #DADADA lines, #595959 muted text, mono labels;
+   the exam lists say which trimester they belong to (the grids are on page 1); the overlap box
+   is as readable as on screen; the Automation Studio credit line closes the printout. */
+.print-term { display: none; }
+@media print {
+  [data-site] .print-term { display: inline; }
+  [data-site] .ex-season h4 {
+    font-family: "Geist Mono", ui-monospace, monospace; font-size: 12px; font-weight: 600; letter-spacing: .06em;
+    color: #131313; padding-bottom: 6px; margin: 0 0 8px; border-bottom: 1px solid var(--blue);
+  }
+  [data-site] .ex-list { border-color: #DADADA; border-radius: 8px; }
+  [data-site] .ex-season h4 small { font: inherit; color: inherit; }
+  [data-site] .ex-season + .ex-season { margin-top: 14px; }
+  [data-site] .tt-inner > .banner {
+    font-size: 11px; line-height: 1.4; padding: 6px 12px; margin: 10px 0 2px; border-radius: 8px;
+    break-inside: avoid;
+  }
+  [data-site] .tt-inner > .banner ul { margin: 4px 0 0; padding-left: 16px; }
+  [data-site] .print-list { margin-top: 10px; }
+  [data-site] .app-footer { padding: 0; }
+  [data-site] .beta-note { font-size: 10px; color: #595959; padding: 8px 0 0; margin: 0; }
+  [data-site] .studio-credit {
+    display: flex !important; margin: 6px 0 0; padding-top: 6px; border-top: 1px solid #DADADA;
+    font-size: 9px; line-height: 12px; color: #595959; gap: 4px 12px;
+  }
+  [data-site] .sc-studio { font-size: 9px; }
+  [data-site] .prompt-mark { width: 10px; height: 10px; }
+}
+
+/* Admin: "Getting the Semester 2 timetables" instructions under the Bullet load button (owner, 9 Dec 2026). */
+.semester-help { margin-top: 14px; border: 1px solid var(--border); border-radius: var(--radius-card); padding: 0 14px; font-size: 14px; }
+.admin .semester-help summary { margin: 10px 0; }
+.semester-help ol, .semester-help ul { margin: 0 0 10px; padding-left: 20px; }
+.semester-help li { margin: 4px 0; }
+.semester-help > p { margin: 10px 0 4px; }
+
+/* Undergraduate step 1: Year, then Period, side by side under the arrows (owner, 9 Dec 2026). */
+.year-period { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 8px; }
+.year-period .field { min-width: 0; }
+.year-period select { width: 100%; text-overflow: ellipsis; }
+
+/* The open padlock on Mandatory (step 1) is its own button: it locks the mandatory courses and opens
+   Electives (owner, 11 Dec 2026). Only the padlock reacts, not the rest of the arrow. */
+.step.on .step-unlock { cursor: pointer; padding: 4px; margin: -4px; border-radius: 4px; transition: background-color .15s, transform .15s; }
+.step.on .step-unlock:hover { background: rgba(255, 255, 255, .22); transform: scale(1.15); }
+@media (prefers-reduced-motion: reduce) { .step.on .step-unlock:hover { transform: none; } }
+
+/* Exchange students: no Mandatory/Electives steps or step sentence (owner, 17 Dec 2026). */
+[data-site] .stepper[hidden], [data-site] .step-tip[hidden] { display: none !important; }
+/* Exchange students' ticked courses are shown as electives (owner, 17 Dec 2026): the list uses the elective colours. */
+.step1.exchange { --mand: var(--elec); --mand-ink: var(--elec-ink); --mand-tint: var(--elec-tint); --mand-on: var(--elec-on); }
+/* Exchange: no arrows under the sentence, so it gets the space they had above Period. */
+.sidebar.exchange .step1-fields .step-tip { margin-bottom: 10px; }

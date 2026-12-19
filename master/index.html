@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en" data-site="master">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schedule Sandbox · Demo version · Católica-Lisbon SBE</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../css/styles.css?v=20261217e">
+<script src="../js/site.js?v=20261217e"></script>
+<script src="data/demo-seed.js"></script>
+<script src="../js/demo.js"></script>
+<script src="../js/theme.js?v=20261217e"></script>
+<link rel="stylesheet" href="../css/demo.css">
+</head>
+<body>
+<header class="app-header">
+  <div class="inner">
+    <div class="th-top">
+      <img class="logo" src="../assets/logo-clsbe-seal-white.svg" alt="Católica Lisbon School of Business &amp; Economics" width="200" height="58">
+      <button id="theme-toggle" class="theme-toggle" type="button"></button>
+    </div>
+    <div class="th-title-row">
+      <h1><a id="home-link" class="th-home" href="./" title="Start again">Schedule Sandbox</a></h1>
+      <span class="th-tag">Master Programs</span>
+      <span class="th-tag th-beta" title="This is an early version: information may contain errors">Beta</span>
+      <span class="th-tag th-demo" title="Made-up timetable and exams, for demonstration">Demo version</span>
+    </div>
+    <p class="th-desc"><span class="sub-intro">Plan classes and exams, compare options, avoid overlaps. </span><strong>This tool is for planning only: you still need to enroll on Fenix.</strong></p>
+  </div>
+</header>
+
+<div id="preview-notice" class="notice" hidden>
+  <span id="preview-text"></span>
+  <button id="preview-clear" class="btn small">Back to the published timetable</button>
+</div>
+
+<nav class="mobile-switch" aria-label="Switch view">
+  <button id="show-courses" class="active">Course list</button>
+  <button id="show-timetable">Timetable and exams <span id="switch-count"></span></button>
+</nav>
+
+<main id="app" class="student" data-view="courses">
+  <aside class="sidebar" id="sidebar" aria-label="Draft and course list">
+    <section class="panel draft-panel" aria-label="Your drafts">
+      <div class="bar">Your drafts</div>
+      <div class="tt-toolbar">
+        <div class="draft">
+          <button id="draft-stamp" class="stamp" aria-haspopup="true" aria-expanded="false" title="Your drafts: switch, create, rename">
+            <span class="stamp-name" id="draft-name"></span><span class="stamp-arrow" aria-hidden="true"></span>
+          </button>
+          <div id="draft-menu" class="draft-menu" role="menu" hidden></div>
+        </div>
+        <div class="actions">
+          <button id="print" class="btn small">Print / PDF</button>
+          <button id="clear-all" class="btn small">Clear all</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel list-panel" aria-label="Course list">
+      <div class="bar" id="sidebar-bar">Course List</div>
+      <div class="step1-fields" id="step1-fields"></div>
+      <div class="filters">
+        <div class="search-row">
+          <input id="search" type="search" placeholder="Search courses" aria-label="Search courses">
+        </div>
+      </div>
+      <p class="step-tip" id="step-tip" hidden></p>
+      <nav class="stepper" id="stepper" aria-label="Steps"></nav>
+      <div class="filters filters-period">
+        <label class="field">Period
+          <select id="unit"><option value="">All periods</option></select>
+        </label>
+      </div>
+      <div class="step1-fields step1-period" id="step1-period"></div>
+      <div class="course-list" id="course-list"></div>
+    </section>
+  </aside>
+
+  <div class="main-col">
+    <section class="panel mine-panel" aria-label="Your courses and sections">
+      <div class="bar" id="mine-bar">Your courses and sections</div>
+      <div class="mine" id="mine"></div>
+    </section>
+
+    <section class="tt-panel panel" id="exams" aria-label="Weekly timetable and exam calendar">
+      <div class="bar">Weekly timetable</div>
+      <div class="tt-inner">
+        <div class="print-only print-head">
+          <div class="stamp print-stamp"><span class="stamp-name" id="print-draft"></span></div>
+          <div class="print-title">Weekly timetable</div>
+          <p id="print-week" hidden></p>
+        </div>
+        <div class="day-tabs" id="day-tabs" role="tablist" aria-label="Day"></div>
+        <div class="tt-terms" id="timetable"></div>
+        <div id="banner" class="banner" role="status"></div>
+        <p class="hint" id="exam-note"></p>
+        <div class="print-only print-list" id="print-list"></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="app-footer">
+  <div class="beta-note" role="note">
+    <strong>Demo version:</strong> a made-up timetable and exam calendar. The course names are real, but sections, times, rooms and exam dates are invented to show how overlapping classes and same-day exams are found. Your choices are saved only in this browser. <button type="button" id="demo-restore" class="demo-restore">Restore the example draft</button>
+  </div>
+  <p class="studio-credit"><b class="sc-copy">© Católica-Lisbon SBE 2026</b></p>
+</footer>
+
+<script src="data/timetable-data.js"></script>
+<script src="data/exam-data.js"></script>
+<script src="../js/parser.js?v=20261217e"></script>
+<script src="../js/exams.js?v=20261217e"></script>
+<script src="../js/student.js?v=20261217e"></script>
+</body>
+</html>

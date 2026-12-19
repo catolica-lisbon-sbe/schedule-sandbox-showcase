@@ -1,0 +1,8 @@
+/* Schedule Sandbox · demo version only. */
+.th-demo { background: var(--on-header); border-color: var(--on-header); color: var(--header, #0061FF); }
+.demo-restore {
+  margin-left: 4px; padding: 0; border: 0; background: none; font: inherit; color: var(--blue-ink);
+  text-decoration: underline; text-underline-offset: 2px; cursor: pointer;
+}
+.demo-restore:focus-visible { outline: 2px solid var(--blue-ink); outline-offset: 2px; }
+@media print { .demo-restore { display: none; } }
